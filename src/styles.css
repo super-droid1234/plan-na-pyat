@@ -201,7 +201,7 @@ legend { padding: 0; margin-bottom: 8px; }
 
 /* список покупок */
 .group { margin: 20px 0 0; }
-.group > h3 { font-size: 1.05rem; margin: 0 0 4px; color: var(--ink-2); font-weight: 700; display: flex; justify-content: space-between; gap: 8px; }
+.group-title { font-size: 1.05rem; margin: 0 0 4px; color: var(--ink-2); font-weight: 700; display: flex; justify-content: space-between; gap: 8px; font-variation-settings: 'CRSV' 0; letter-spacing: 0; }
 .items { list-style: none; margin: 0; padding: 0; }
 .item { display: grid; grid-template-columns: 28px 1fr auto; gap: 4px 10px; align-items: start; padding: 8px 0; border-bottom: 1px dashed var(--cell); margin: 0; }
 .item:last-child { border-bottom: 0; }
@@ -388,3 +388,4 @@ caption { text-align: left; padding: 10px 12px; color: var(--ink-2); caption-sid
 .part-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 
 body:has(.tourbar) main { padding-bottom: 170px; }
+.loading { min-height: 200vh; }

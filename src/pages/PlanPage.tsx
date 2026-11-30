@@ -201,7 +201,7 @@ function PlanView({ input, month }: { input: PlanInput; month: number }) {
       <div class="p-sheet">
         <div class="sheet">
           <div class="sheet-head">
-            <p class="sheet-title">Список на месяц</p>
+            <h2 class="sheet-title">Список на месяц</h2>
             <span class="small muted num">нужно {rub(plan.need)}</span>
           </div>
           <PlanList plan={plan} checked={checked} onToggle={toggle} editable

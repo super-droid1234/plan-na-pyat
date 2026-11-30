@@ -83,7 +83,7 @@ export function CuratorList({ raw }: { raw: string }) {
         <p>{plan.overflow > 0.5
           ? 'Нужно ' + rub(plan.need) + '. Сертификат закрывает ' + pct(plan.spent / plan.need) + '. Не помещается ' + rub(plan.overflow) + '.'
           : 'Всё помещается в сертификат. Остаётся ' + rub(plan.remainder) + '.'}</p>
-        <PlanList plan={plan} />
+        <PlanList plan={plan} level={2} />
         <PriceFoot region={PLACE_NAMES[input.region]} />
         <div style={{ display: 'flex', gap: '16px', alignItems: 'center', marginTop: '12px' }}>
           <Qr text={url} label="QR-код: список в телефоне" />

@@ -39,7 +39,7 @@ function LazyFund() {
     import('./pages/Fund').then((m) => setC(() => m.default)).catch(() => setErr(true));
   }, []);
   if (err) return <p>Не удалось загрузить расчёт. Проверьте интернет и обновите страницу.</p>;
-  return C ? <C /> : <p aria-live="polite">Загружаем расчёт…</p>;
+  return C ? <C /> : <p class="loading" aria-live="polite">Загружаем расчёт…</p>;
 }
 
 function NotFound() {

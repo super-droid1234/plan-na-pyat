@@ -11,7 +11,8 @@
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
     "preact": "^10.29.8",
@@ -22,7 +23,6 @@
     "@playwright/test": "^1.65.1",
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^20.19.43",
-    "jsdom": "^29.1.1",
     "typescript": "^5.9.3",
     "vite": "^6.4.6",
     "vitest": "^4.1.12"

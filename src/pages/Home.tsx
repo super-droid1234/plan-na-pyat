@@ -46,11 +46,11 @@ export function Home() {
         </div>
         <div class="sheet" aria-label="Пример плана">
           <div class="sheet-head">
-            <p class="sheet-title">План на месяц</p>
+            <h2 class="sheet-title">План на месяц</h2>
             <span class="small muted">{stageLabel(stage)}, {PLACE_NAMES[region]}</span>
           </div>
           <BudgetBar plan={plan} />
-          <PlanList plan={plan} limit={6} />
+          <PlanList plan={plan} limit={6} level={3} />
           <p class="small" style={{ marginTop: '12px' }}><a href={href('/plan', encodeInput(input))}>Весь список и календарь на полгода</a></p>
         </div>
       </div>

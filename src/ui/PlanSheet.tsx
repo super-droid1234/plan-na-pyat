@@ -48,7 +48,8 @@ function Item({ r, done, onToggle, onExclude }: { r: Row; done: boolean; onToggl
   );
 }
 
-function Groups({ list, checked, onToggle, onExclude, limit }: { list: Row[]; checked: string[]; onToggle?: (k: string) => void; onExclude?: (id: string) => void; limit?: number }) {
+function Groups({ list, checked, onToggle, onExclude, limit, level }: { list: Row[]; checked: string[]; onToggle?: (k: string) => void; onExclude?: (id: string) => void; limit?: number; level: number }) {
+  const H = ('h' + Math.min(6, level)) as 'h3';
   let shown = 0;
   return (
     <>
@@ -59,7 +60,7 @@ function Groups({ list, checked, onToggle, onExclude, limit }: { list: Row[]; ch
         shown += part.length;
         return (
           <section class="group" key={title} aria-label={title}>
-            <h3><span>{title}</span><span class="num">{rub(all.reduce((s, r) => s + r.cost, 0))}</span></h3>
+            <H class="group-title"><span>{title}</span><span class="num">{rub(all.reduce((s, r) => s + r.cost, 0))}</span></H>
             <ul class="items">
               {part.map((r) => (
                 <Item key={r.key} r={r} done={checked.includes(r.key)}
@@ -74,7 +75,7 @@ function Groups({ list, checked, onToggle, onExclude, limit }: { list: Row[]; ch
   );
 }
 
-export function PlanList({ plan, checked = [], onToggle, onExclude, onRestore, limit, editable = false }: {
+export function PlanList({ plan, checked = [], onToggle, onExclude, onRestore, limit, editable = false, level = 3 }: {
   plan: Plan;
   checked?: string[];
   onToggle?: (key: string) => void;
@@ -84,7 +85,10 @@ export function PlanList({ plan, checked = [], onToggle, onExclude, onRestore, l
   limit?: number;
   /** можно отмечать «уже есть дома» */
   editable?: boolean;
+  /** уровень заголовков частей списка (группы на уровень ниже) */
+  level?: number;
 }) {
+  const T = ('h' + level) as 'h3';
   const [edit, setEdit] = useState(false);
   const inRows = rows(plan, 'in');
   const restRows = rows(plan, 'rest');
@@ -93,7 +97,7 @@ export function PlanList({ plan, checked = [], onToggle, onExclude, onRestore, l
   if (limit !== undefined) {
     return (
       <div>
-        <Groups list={inRows} checked={[]} limit={limit} />
+        <Groups list={inRows} checked={[]} limit={limit} level={level} />
         {inRows.length + restRows.length > limit && (
           <p class="small muted" style={{ marginTop: '12px' }}>В полном списке ещё {inRows.length + restRows.length - Math.min(limit, inRows.length)} строк.</p>
         )}
@@ -103,25 +107,25 @@ export function PlanList({ plan, checked = [], onToggle, onExclude, onRestore, l
   return (
     <div>
       <div class="part-head">
-        <h3 class="part-title">На сертификат {rub(plan.input.nominal)}</h3>
+        <T class="part-title">На сертификат {rub(plan.input.nominal)}</T>
         {editable && (
           <button type="button" class="linkbtn no-print small" aria-pressed={edit} onClick={() => setEdit(!edit)}>
             {edit ? 'Готово' : 'Что-то уже есть дома?'}
           </button>
         )}
       </div>
-      {inRows.length ? <Groups list={inRows} checked={checked} onToggle={onToggle} onExclude={edit ? onExclude : undefined} />
+      {inRows.length ? <Groups list={inRows} checked={checked} onToggle={onToggle} onExclude={edit ? onExclude : undefined} level={level + 1} />
         : <p class="muted">Ничего не выбрано.</p>}
       {restRows.length > 0 && (
         <div class="rest">
-          <h3 class="part-title bad">Не помещается: ещё {rub(restSum)}</h3>
+          <T class="part-title bad">Не помещается: ещё {rub(restSum)}</T>
           <p class="small muted">Это нужно малышу или вам в этом месяце, но на сертификат уже не хватает. Обсудите с куратором.</p>
-          <Groups list={restRows} checked={checked} onToggle={onToggle} />
+          <Groups list={restRows} checked={checked} onToggle={onToggle} level={level + 1} />
         </div>
       )}
       {excluded.length > 0 && (
         <section class="group" aria-label="Уже есть дома">
-          <h3 class="part-title">Уже есть дома</h3>
+          <T class="part-title">Уже есть дома</T>
           <ul class="items">
             {excluded.map((l) => (
               <li class="item" key={l.id}>

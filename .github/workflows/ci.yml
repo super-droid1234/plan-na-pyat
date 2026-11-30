@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Тесты, сборка, Lighthouse
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Зависимости
+        run: |
+          npm ci
+          python -m pip install --quiet pytest certifi
+      - name: Типы
+        run: npm run typecheck
+      - name: Расчётное ядро (Vitest)
+        run: npm test
+      - name: Разбор данных (pytest)
+        run: python -m pytest -q data/tests
+      - name: Сборка
+        run: npm run build
+      - name: Браузер для сквозных тестов
+        run: npx playwright install --with-deps chromium
+      - name: Сквозные тесты трёх ролей, офлайн, доступность
+        run: npm run test:e2e
+      - name: Lighthouse
+        run: npx --yes @lhci/cli@0.15.x autorun
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: отчёты
+          path: |
+            playwright-report
+            test-results
+            .lighthouseci
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    name: GitHub Pages
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
