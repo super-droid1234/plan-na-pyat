@@ -103,10 +103,16 @@ export function NoteBox({ tone, children }: { tone?: 'green' | 'red'; children: 
 
 export function PriceFoot({ region }: { region: string }) {
   return (
-    <p class="small muted">
-      Цены: средние по региону «{region}» за {ym(PRICE_PERIOD)}, <Src id="rosstat" label="Росстат" />. В магазине цена
-      будет другой: это ориентир, а не чек.
-    </p>
+    <>
+      <p class="small muted">
+        Цены: средние по региону «{region}» за {ym(PRICE_PERIOD)}, <Src id="rosstat" label="Росстат" />. В магазине цена
+        будет другой: это ориентир, а не чек.
+      </p>
+      <p class="small muted">
+        Количества: подгузники <Src id="nhs-nappies" />, <Src id="aap-diapers" />; смесь и прикорм <Src id="pediatr-program" />;
+        продукты маме <Src id="mr-norms" />. <a href={href('/istochniki')}>Методика</a>
+      </p>
+    </>
   );
 }
 

@@ -77,18 +77,22 @@ export function CuratorList({ raw }: { raw: string }) {
         <a class="btn quiet" href={href('/kurator', encodeInput(input))}>Изменить</a>
       </div>
       <div class="sheet a4">
-        <h1 style={{ fontSize: 'var(--step-2)' }}>Список покупок на сертификат {rub(input.nominal)}</h1>
-        <p><b>{stageLabel(plan.stage)}</b>, {PLACE_NAMES[input.region]}. Месяц: ____________________</p>
+        <div class="a4-head">
+          <div>
+            <h1 style={{ fontSize: 'var(--step-2)' }}>Список покупок на сертификат {rub(input.nominal)}</h1>
+            <p><b>{stageLabel(plan.stage)}</b>, {PLACE_NAMES[input.region]}. Месяц: ______________</p>
+          </div>
+          <figure class="a4-qr">
+            <Qr text={url} label="QR-код: список в телефоне" />
+            <figcaption class="small">Список в телефоне: наведите камеру</figcaption>
+          </figure>
+        </div>
         <BudgetBar plan={plan} />
         <p>{plan.overflow > 0.5
           ? 'Нужно ' + rub(plan.need) + '. Сертификат закрывает ' + pct(plan.spent / plan.need) + '. Не помещается ' + rub(plan.overflow) + '.'
           : 'Всё помещается в сертификат. Остаётся ' + rub(plan.remainder) + '.'}</p>
         <PlanList plan={plan} level={2} />
         <PriceFoot region={PLACE_NAMES[input.region]} />
-        <div style={{ display: 'flex', gap: '16px', alignItems: 'center', marginTop: '12px' }}>
-          <Qr text={url} label="QR-код: список в телефоне" />
-          <p>Этот список в телефоне: наведите камеру на код. Галочки можно ставить прямо в магазине.</p>
-        </div>
       </div>
 
       <div class="sheet a4 page-break" style={{ marginTop: '32px' }}>

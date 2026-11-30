@@ -358,9 +358,18 @@ caption { text-align: left; padding: 10px 12px; color: var(--ink-2); caption-sid
 /* ---------- печать: лист A4 ---------- */
 .print-only { display: none; }
 @media print {
-  @page { size: A4; margin: 14mm 14mm 16mm; }
-  body { font-size: 13pt; color: #000; }
-  .top, .foot, .no-print, .tourbar, .skip, .btns, .item .actions, details:not([open]) { display: none !important; }
+  @page { size: A4; margin: 12mm 13mm 14mm; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  body { font-size: 12pt; color: #000; }
+  .top, .foot, .no-print, .tourbar, .skip, .btns, .item .actions, details:not([open]), button, .btn, .textsize { display: none !important; }
+  h1 { font-size: 20pt; }
+  h2 { font-size: 15pt; margin-top: 10pt; }
+  h3 { font-size: 13pt; margin-top: 8pt; }
+  .item { padding: 4pt 0; }
+  .item .note { font-size: 9pt; }
+  .item .cost small { font-size: 8.5pt; }
+  .group { margin-top: 8pt; }
+  .qr { width: 120px; height: 120px; padding: 4px; }
   .print-only { display: block; }
   main { padding: 0; }
   .wrap { max-width: none; padding: 0; }
@@ -375,7 +384,15 @@ caption { text-align: left; padding: 10px 12px; color: var(--ink-2); caption-sid
 .a4 { font-size: 1.25rem; }
 .a4 .item { grid-template-columns: 34px 1fr auto; padding: 12px 0; }
 .a4 .item input[type='checkbox'] { width: 26px; height: 26px; }
-@media print { .a4 { font-size: 15pt; } }
+@media print {
+  .a4 { font-size: 13.5pt; }
+  .a4 .item { padding: 3pt 0; grid-template-columns: 22pt 1fr auto; }
+  .a4 .item .note { display: none; }
+  .a4 ul { margin-bottom: 4pt; }
+  .a4 li { margin: 1pt 0; }
+  .a4 .budget { display: none; }
+  .a4 h1 { font-size: 18pt; margin-bottom: 4pt; }
+}
 
 /* план: на телефоне список сразу под итогом */
 .planlayout { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'sheet' 'side' 'rest'; }
@@ -401,3 +418,9 @@ caption { text-align: left; padding: 10px 12px; color: var(--ink-2); caption-sid
 
 body:has(.tourbar) main { padding-bottom: 170px; }
 .loading { min-height: 200vh; }
+.a4-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.a4-qr { margin: 0; flex: none; text-align: center; max-width: 150px; }
+.a4-qr .qr { width: 140px; height: 140px; }
+.a4-qr figcaption { color: var(--ink-2); margin-top: 4px; line-height: 1.3; }
+@media (max-width: 559px) { .a4-head { flex-direction: column; } }
+@media print { .a4-qr .qr { width: 110px; height: 110px; } }

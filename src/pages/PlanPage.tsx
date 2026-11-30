@@ -32,7 +32,7 @@ function Meters({ plan }: { plan: ReturnType<typeof buildPlan> }) {
   const s = plan.momStage;
   const pregnant = s === 'P2' || s === 'P3';
   return (
-    <section aria-labelledby="mom-h">
+    <section aria-labelledby="mom-h" class="no-print">
       <h2 id="mom-h">Что дают продукты из списка «Себе»</h2>
       <p class="muted">Сравниваем с прибавкой к норме: {STAGE_LABEL[s]}. <Src id="mr-norms" />, состав: <Src id="ion" />, <Src id="usda" /></p>
       <div class="meters">
@@ -191,16 +191,16 @@ function PlanView({ input, month }: { input: PlanInput; month: number }) {
         </div>
 
         {plan.cf && plan.savings! > 1 && (input.variant === 'jars' ? (
-          <NoteBox tone="green">
+          <div class="no-print"><NoteBox tone="green">
             <p><b>Прикорм из обычных продуктов в этом месяце дешевле на {rub(plan.savings!)}.</b> Овощи, яблоки и мясо без соли и сахара, сваренные и протёртые дома.</p>
             <p class="small">Союз педиатров советует баночки: в них гарантирован состав и безопасность. Решайте вместе с педиатром. <Src id="pediatr-program" /></p>
             <button class="btn small" type="button" onClick={() => update({ variant: 'home' })}>Посчитать с домашним прикормом</button>
-          </NoteBox>
+          </NoteBox></div>
         ) : (
-          <NoteBox>
+          <div class="no-print"><NoteBox>
             <p>Прикорм посчитан из обычных продуктов: на {rub(plan.savings!)} дешевле баночек в этом месяце. Союз педиатров советует баночки, обсудите с педиатром. <Src id="pediatr-program" /></p>
             <button class="btn small quiet" type="button" onClick={() => update({ variant: 'jars' })}>Посчитать с баночками</button>
-          </NoteBox>
+          </NoteBox></div>
         ))}
 
         <details class="no-print">
