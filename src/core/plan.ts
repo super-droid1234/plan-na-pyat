@@ -78,22 +78,25 @@ export function monthNeeds(input: PlanInput, stage: Stage, first: boolean): Need
   return out;
 }
 
-/** Раскладывает номинал по списку в порядке приоритета. Что не влезло целиком, берётся частью, если товар делится. */
+/** Раскладывает номинал по списку строго по порядку: что не влезло целиком, берётся частью (штуками или по 100 г), дальше ничего. */
 export function allocate(needs: Need[], nominal: number, excluded: string[]): { lines: PlanLine[]; spent: number } {
   let left = nominal;
+  let stopped = false;
   const lines = needs.map((n): PlanLine => {
     if (excluded.includes(n.id)) return { ...n, inQty: 0, inCost: 0, excluded: true };
-    if (n.cost <= left + 1e-9) {
+    if (!stopped && n.cost <= left + 1e-9) {
       left -= n.cost;
       return { ...n, inQty: n.qty, inCost: n.cost, excluded: false };
     }
-    if (n.divisible && left > 0) {
+    if (!stopped && left > 0) {
+      stopped = true;
       const step = n.unit === 'шт' ? 1 : 0.1;
       const inQty = Math.floor(left / n.unitPrice / step + 1e-9) * step;
       const inCost = inQty * n.unitPrice;
       left -= inCost;
       return { ...n, inQty, inCost, excluded: false };
     }
+    stopped = true;
     return { ...n, inQty: 0, inCost: 0, excluded: false };
   });
   return { lines, spent: lines.reduce((s, l) => s + l.inCost, 0) };

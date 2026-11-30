@@ -21,6 +21,14 @@ export function plural(n: number, forms: [string, string, string]): string {
 export const MONTHS_NOM = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
 export const MONTHS_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 
+export const MONTHS_PREP = ['январе', 'феврале', 'марте', 'апреле', 'мае', 'июне', 'июле', 'августе', 'сентябре', 'октябре', 'ноябре', 'декабре'];
+
+/** «2025-01» -> «январе 2025» (в январе 2025) */
+export function ymPrep(s: string): string {
+  const [y, m] = s.split('-').map(Number);
+  return MONTHS_PREP[m - 1] + ' ' + y;
+}
+
 /** «2026-09» -> «сентябрь 2026» */
 export function ym(s: string): string {
   const [y, m] = s.split('-').map(Number);

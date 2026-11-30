@@ -1,6 +1,8 @@
 /** Все источники цифр сайта. Каждое число в интерфейсе ссылается сюда через id. */
 export interface Source {
   id: string;
+  /** короткая подпись у цифры */
+  short: string;
   title: string;
   org: string;
   url: string;
@@ -16,6 +18,7 @@ const CHECKED = '01.12.2026';
 export const SOURCES: Source[] = [
   {
     id: 'rosstat',
+    short: 'Росстат',
     title: 'Средние потребительские цены (тарифы) на товары и услуги, показатель 31448',
     org: 'Росстат, ЕМИСС',
     url: 'https://www.fedstat.ru/indicator/31448',
@@ -25,6 +28,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: 'fund-news',
+    short: 'фонд «Выручаем»',
     title: '«Пятёрочка» направила 5 млн рублей на помощь беременным женщинам и мамам малышей',
     org: 'Благотворительный фонд «Выручаем»',
     url: 'https://xn--80adk2ars2a3a.xn--p1ai/news/pomosh-beremennym-5-milionov-pyaterochka',
@@ -34,6 +38,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: 'mr-norms',
+    short: 'МР 2.3.1.0253-21',
     title: 'МР 2.3.1.0253-21 «Нормы физиологических потребностей в энергии и пищевых веществах для различных групп населения РФ»',
     org: 'Роспотребнадзор',
     url: 'https://legalacts.ru/doc/mr-2310253-21-231-gigiena-gigiena-pitanija-ratsionalnoe-pitanie-normy/',
@@ -43,6 +48,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: 'pediatr-program',
+    short: 'Союз педиатров',
     title: 'Программа оптимизации вскармливания детей первого года жизни в Российской Федерации',
     org: 'Союз педиатров России, НМИЦ здоровья детей',
     url: 'https://www.pediatr-russia.ru/information/dokumenty/other-docs/nacprog1year_2019.pdf',
@@ -52,6 +58,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: 'who-feeding',
+    short: 'ВОЗ',
     title: 'Кормление детей грудного и раннего возраста',
     org: 'ВОЗ',
     url: 'https://www.who.int/ru/news-room/fact-sheets/detail/infant-and-young-child-feeding',
@@ -61,6 +68,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: 'nhs-nappies',
+    short: 'NHS',
     title: 'How to change your baby\'s nappy',
     org: 'NHS (Национальная служба здравоохранения Великобритании)',
     url: 'https://www.nhs.uk/baby/caring-for-a-newborn/how-to-change-your-babys-nappy/',
@@ -70,6 +78,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: 'aap-diapers',
+    short: 'AAP',
     title: 'Changing Diapers',
     org: 'Американская академия педиатрии (healthychildren.org)',
     url: 'https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Changing-Diapers.aspx',
@@ -79,6 +88,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: 'gost-diapers',
+    short: 'ГОСТ Р 52557-2020',
     title: 'ГОСТ Р 52557-2020 «Подгузники детские. Общие технические условия»',
     org: 'Росстандарт',
     url: 'https://files.stroyinf.ru/Data2/1/4293719/4293719471.htm',
@@ -88,6 +98,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: 'usda',
+    short: 'USDA',
     title: 'FoodData Central, SR Legacy',
     org: 'Министерство сельского хозяйства США (USDA)',
     url: 'https://fdc.nal.usda.gov/download-datasets',
@@ -97,6 +108,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: 'ion',
+    short: 'ФИЦ питания',
     title: 'Химический состав пищевых продуктов, используемых в Российской Федерации',
     org: 'ФИЦ питания и биотехнологии',
     url: 'http://web.ion.ru/food/FD_tree_grid.aspx',
@@ -106,6 +118,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: 'who-salt',
+    short: 'ВОЗ',
     title: 'Fortification of food-grade salt with iodine for the prevention and control of iodine deficiency disorders',
     org: 'ВОЗ',
     url: 'https://www.who.int/publications/i/item/9789241507929',
@@ -115,6 +128,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: 'who-iron',
+    short: 'ВОЗ',
     title: 'Daily iron and folic acid supplementation during pregnancy (eLENA)',
     org: 'ВОЗ',
     url: 'https://www.who.int/tools/elena/interventions/daily-iron-pregnancy',
@@ -124,6 +138,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: 'kr-pregnancy',
+    short: 'Минздрав',
     title: 'Клинические рекомендации «Нормальная беременность», приложение В «Информация для пациентов»',
     org: 'Минздрав России',
     url: 'https://legalacts.ru/doc/klinicheskie-rekomendatsii-normalnaja-beremennost-utv-minzdravom-rossii_1/',
@@ -133,6 +148,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: 'who-postnatal',
+    short: 'ВОЗ',
     title: 'Рекомендации ВОЗ по оказанию помощи матерям и новорождённым для формирования позитивного послеродового опыта',
     org: 'ВОЗ',
     url: 'https://www.who.int/ru/publications/i/item/9789240045989',
@@ -142,6 +158,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: 'who-life',
+    short: 'ВОЗ',
     title: 'Ваша жизнь, ваше здоровье: беременность, роды и послеродовой период',
     org: 'ВОЗ',
     url: 'https://www.who.int/ru/tools/your-life-your-health/life-phase/pregnancy--birth-and-after-childbirth',
@@ -150,7 +167,18 @@ export const SOURCES: Source[] = [
     what: 'Тревожные признаки после родов и общая формулировка о помощи при тоске и бессилии.',
   },
   {
+    id: 'who-child',
+    short: 'ВОЗ',
+    title: 'Ваша жизнь, ваше здоровье: получение медицинской помощи новорождёнными и детьми до 5 лет',
+    org: 'ВОЗ',
+    url: 'https://www.who.int/ru/tools/your-life-your-health/life-phase/newborns-and-children-under-5-years/getting-the-health-services-you-need-newborns-and-children-under-5-years',
+    date: '30.09.2022',
+    checked: CHECKED,
+    what: 'Тревожные признаки у ребёнка: снижение аппетита, малое потребление жидкости, низкая активность.',
+  },
+  {
     id: 'x5-restrictions',
+    short: 'X5',
     title: 'Магазины, где временно не принимают сертификаты',
     org: 'X5, «Пятёрочка»',
     url: 'https://5d.5ka.ru/discovery-core/documents/ts5/certificate_restrictions.pdf',
@@ -160,6 +188,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: 'school',
+    short: '«Пятёрочка»',
     title: '«Школа питания для беременных» («Пятёрочка» и ПИМУ Минздрава России)',
     org: '«Пятёрочка», ПИМУ',
     url: 'https://xn--80adk2ars2a3a.xn--p1ai/news/pomosh-beremennym-5-milionov-pyaterochka',

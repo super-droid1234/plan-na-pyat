@@ -3,7 +3,8 @@ import {
   CF_TABLE, cfColumn, cfVolume, complementaryNeeds, diaperNeed, diapersDefault, formulaMl, formulaNeed, homeSavings, sumCost,
 } from './baby';
 import { int, plural, rub } from './format';
-import { ceilTo, monthCost, pathCoverage, proportionalCoverage, regionRow, womenFor, costSeries, SERIES_MONTHS } from './fund';
+import { ceilTo, monthCost, pathCoverage, regionRow, womenFor, womenForMix } from './fund';
+import { babySeries, costSeries, SERIES_MONTHS } from './series';
 import { basketItems, coverage, EXTRA, KEYS, nutrient } from './mom';
 import { allocate, buildCalendar, buildPlan, DEFAULT_INPUT, type PlanInput } from './plan';
 import { ALL_PLACES, priceList, REGIONS, unitPrice } from './prices';
@@ -114,12 +115,22 @@ describe('мама', () => {
 describe('раскладка по номиналу', () => {
   const n = (id: string, cost: number, divisible = false, unit: Need['unit'] = 'шт', unitPriceV = cost): Need =>
     ({ id, group: 'mom', title: id, qty: cost / unitPriceV, unit, unitPrice: unitPriceV, cost, divisible, sources: [] });
-  it('по порядку, делимое берётся частью', () => {
+  it('строго по порядку: что не влезло, берётся частью, дальше ничего', () => {
     const { lines, spent } = allocate([n('a', 3000), n('b', 3000, true, 'шт', 10), n('c', 100)], 5000, []);
     expect(lines[0].inCost).toBe(3000);
     expect(lines[1].inQty).toBe(200);
     expect(lines[2].inQty).toBe(0);
     expect(spent).toBe(5000);
+  });
+  it('после строки, взятой частью, остаток денег не размазывается по следующим', () => {
+    const { lines } = allocate([n('a', 4950), n('b', 100, false, 'кг', 1000), n('c', 10, false, 'шт', 1)], 5000, []);
+    expect(lines[1].inQty).toBe(0);
+    expect(lines[2].inQty).toBe(0);
+  });
+  it('килограммы берутся частью по 100 г', () => {
+    const { lines } = allocate([n('a', 4000), n('kg', 1500, false, 'кг', 500)], 5000, []);
+    expect(lines[1].inQty).toBeCloseTo(2);
+    expect(lines[1].inCost).toBeCloseTo(1000);
   });
   it('вычеркнутое не покупается и не занимает деньги', () => {
     const { lines, spent } = allocate([n('a', 3000), n('b', 1000)], 5000, ['a']);
@@ -172,21 +183,28 @@ describe('фонд', () => {
     expect(ceilTo(10_001)).toBe(10_500);
     expect(ceilTo(9_500)).toBe(9_500);
   });
-  it('покрытие: излишек одного месяца не закрывает недобор другого', () => {
-    expect(pathCoverage([2000, 8000], 5000)).toBeCloseTo(0.7);
-    expect(proportionalCoverage([2000, 8000], 10_000)).toBe(1);
+  it('покрытие: остаток переходит вперёд, недобор назад не переносится', () => {
+    expect(pathCoverage([2000, 8000], 5000)).toBe(1);
+    expect(pathCoverage([8000, 2000], 5000)).toBeCloseTo(0.7);
+    expect(pathCoverage([6000, 6000], 5000)).toBeCloseTo(10 / 12);
+  });
+  it('разный номинал беременным и мамам малышей', () => {
+    expect(womenForMix(5_000_000, 5000, 5000, 0.5)).toBe(166);
+    expect(womenForMix(6_000_000, 5000, 15000, 0.5)).toBe(100);
   });
   it('корзина месяца складывается из частей', () => {
     const c = monthCost(che, { kind: 'baby', age: 7 }, 'formula', 'home');
     expect(c.total).toBeCloseTo(c.formula + c.diapers + c.complementary + c.mom);
     expect(c.mom).toBe(0);
   });
-  it('строка региона: беременность дешевле номинала, рекомендация не ниже средней корзины', () => {
+  it('строка региона: беременным хватает, мамам малышей нет; номинал средней корзины округлён вверх', () => {
     for (const r of ALL_PLACES) {
       const row = regionRow(r, 'home', 5000);
       expect(row.pregnant).toBeLessThan(5000);
-      expect(row.recommendBreast).toBeGreaterThanOrEqual(row.programBreast);
-      expect(row.recommendBreast - row.programBreast).toBeLessThan(500);
+      expect(row.coverPregnant).toBeGreaterThan(row.coverBreast);
+      expect(row.coverBreast).toBeLessThan(1);
+      expect(row.needBreast).toBeGreaterThanOrEqual(row.breast);
+      expect(row.needBreast - row.breast).toBeLessThan(500);
     }
   });
   it('ряд по месяцам с января 2025 по последний месяц', () => {
@@ -194,6 +212,8 @@ describe('фонд', () => {
     expect(s).toHaveLength(SERIES_MONTHS.length);
     expect(s[0].month).toBe('2025-01');
     expect(s.every((x) => x.cost > 0)).toBe(true);
+    const b = babySeries('CHE', 'formula', 'jars');
+    expect(b[b.length - 1].cost).toBeGreaterThan(0);
   });
 });
 
