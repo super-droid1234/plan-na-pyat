@@ -52,6 +52,16 @@ function NotFound() {
   );
 }
 
+/** Крупный текст для тех, кому трудно читать с телефона: запоминаем в браузере */
+function TextSize() {
+  const [big, setBig] = useState(() => { try { return localStorage.getItem('pnp:big') === '1'; } catch { return false; } });
+  useEffect(() => {
+    document.documentElement.classList.toggle('big', big);
+    try { localStorage.setItem('pnp:big', big ? '1' : '0'); } catch { /* приватный режим */ }
+  }, [big]);
+  return <button type="button" class="textsize no-print" aria-pressed={big} onClick={() => setBig(!big)}>Крупный текст</button>;
+}
+
 export function App() {
   const route = useRoute();
   const main = useRef<HTMLElement>(null);
@@ -88,12 +98,15 @@ export function App() {
       <a class="skip" href="#main" onClick={(e) => { e.preventDefault(); main.current?.focus(); }}>К содержанию</a>
       <header class="top">
         <div class="wrap">
-          <a class="brand" href={href('/')} aria-label="План на пять: на главную"><Logo />План на пять</a>
+          <div class="top-tools">
+            <a class="brand" href={href('/')} aria-label="План на пять: на главную"><Logo />План на пять</a>
+          </div>
           <nav aria-label="Разделы">
             <ul class="nav">
               {NAV.map(([p, t]) => <li key={p} class={p === '/istochniki' ? 'wide' : undefined}><a href={href(p)} aria-current={section === p ? 'page' : undefined}>{t}</a></li>)}
             </ul>
           </nav>
+          <TextSize />
         </div>
       </header>
       <main id="main" ref={main} tabIndex={-1}>

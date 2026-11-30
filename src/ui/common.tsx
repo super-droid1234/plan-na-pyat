@@ -81,10 +81,13 @@ export function Verdict({ plan }: { plan: Plan }) {
       </div>
     );
   }
+  const pregnant = plan.stage.kind === 'pregnant';
   return (
     <div class="verdict">
       <p class="big">Всё помещается, <span class="ok">остаётся {rub(plan.remainder)}</span></p>
-      <p class="muted">Остаток можно потратить на обычные продукты для семьи.</p>
+      <p class="muted">{pregnant
+        ? 'Остаток можно потратить на подгузники для новорождённого заранее: в первый месяц их нужно около 250 штук. Или на обычные продукты для семьи.'
+        : 'Остаток можно потратить на обычные продукты для семьи.'}</p>
     </div>
   );
 }

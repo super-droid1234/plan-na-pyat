@@ -23,3 +23,14 @@ test('с клавиатуры: ссылка «К содержанию» и ви�
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
 });
+
+test('крупный текст включается и запоминается', async ({ page }) => {
+  await open(page, '#/');
+  const before = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+  await page.getByRole('button', { name: 'Крупный текст' }).click();
+  await expect(page.getByRole('button', { name: 'Крупный текст' })).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(page.locator('html')).toHaveClass(/big/);
+  const after = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+  expect(after).toBeGreaterThan(before);
+});
