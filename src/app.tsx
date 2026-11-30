@@ -59,7 +59,7 @@ function TextSize() {
     document.documentElement.classList.toggle('big', big);
     try { localStorage.setItem('pnp:big', big ? '1' : '0'); } catch { /* приватный режим */ }
   }, [big]);
-  return <button type="button" class="textsize no-print" aria-pressed={big} onClick={() => setBig(!big)}>Крупный текст</button>;
+  return <button type="button" class="textsize no-print" aria-pressed={big} onClick={() => setBig(!big)}><span class="ts-long">Крупный текст</span><span class="ts-short">Крупнее</span></button>;
 }
 
 export function App() {
