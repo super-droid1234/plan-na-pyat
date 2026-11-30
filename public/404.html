@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Такой страницы нет | План на пять</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;color:#1e1b2e;max-width:640px;margin:15vh auto;padding:0 20px}a{color:#4b2a8a}</style>
+</head>
+<body>
+<h1>Такой страницы нет</h1>
+<p>Возможно, ссылка неполная. <a id="home" href="/">Открыть «План на пять»</a></p>
+<script>
+  // GitHub Pages проекта живёт в /имя-репозитория/: ведём туда, без автоматического перехода
+  var seg = location.pathname.split('/')[1];
+  if (location.hostname.endsWith('github.io') && seg) document.getElementById('home').href = '/' + seg + '/';
+</script>
+</body>
+</html>
