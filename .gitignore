@@ -1,0 +1,23 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.lighthouseci/
+lighthouse/
+data/raw/emiss_31448.xml
+data/raw/usda/
+data/__pycache__/
+data/tests/__pycache__/
+.pytest_cache/
+.gstack/
+.DS_Store
+.launch.sh
+.ref/
+# рабочие файлы сессии и комплект подачи: не для публичного репозитория
+BRIEF.md
+SPEC.md
+STATUS.md
+NEXT.md
+REPORT.md
+.submission/
+.submission/vidzhet*.png
