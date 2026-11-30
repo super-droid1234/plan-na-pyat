@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { diaperRange, diapersDefault } from '../core/baby';
-import { pct, rub, dec } from '../core/format';
+import { pct, plural, rub, dec } from '../core/format';
 import { KEYS, KEY_LABEL, KEY_UNIT, STAGE_LABEL, NORM } from '../core/mom';
 import { buildCalendar, buildPlan, type PlanInput } from '../core/plan';
 import { PLACE_NAMES, priceList, unitPrice } from '../core/prices';
@@ -74,6 +74,41 @@ export function shareUrl(query: string): string {
   return location.origin + location.pathname + '#/plan?' + query;
 }
 
+/** Прочитать список вслух: синтез речи браузера, если он есть на телефоне */
+function SpeakList({ plan }: { plan: ReturnType<typeof buildPlan> }) {
+  const [speaking, setSpeaking] = useState(false);
+  const can = typeof window !== 'undefined' && 'speechSynthesis' in window;
+  useEffect(() => () => { if (can) speechSynthesis.cancel(); }, [can]);
+  if (!can) return null;
+  const say = () => {
+    if (speaking) { speechSynthesis.cancel(); setSpeaking(false); return; }
+    const items = plan.lines.filter((l) => !l.excluded && l.inQty > 0)
+      .map((l) => l.title + ', ' + speakQty(l.inQty, l.unit));
+    const text = 'Список на сертификат. ' + (items.length ? items.join('. ') + '.' : 'Пусто.') +
+      (plan.overflow > 0.5 ? ' Не помещается ещё ' + Math.round(plan.overflow) + ' рублей.' : '');
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ru-RU';
+    u.rate = 0.95;
+    u.onend = () => setSpeaking(false);
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+    setSpeaking(true);
+  };
+  return (
+    <p class="no-print" style={{ margin: '8px 0 0' }}>
+      <button type="button" class="btn small quiet" aria-pressed={speaking} onClick={say}>{speaking ? 'Остановить чтение' : 'Прочитать список вслух'}</button>
+    </p>
+  );
+}
+
+function speakQty(q: number, unit: string): string {
+  if (unit === 'шт') return Math.round(q) + ' ' + plural(Math.round(q), ['штука', 'штуки', 'штук']);
+  if (unit === 'кг' && q < 1) { const g = Math.round(q * 100) * 10; return g + ' ' + plural(g, ['грамм', 'грамма', 'граммов']); }
+  const v = Math.round(q * 10) / 10;
+  const words: [string, string, string] = unit === 'л' ? ['литр', 'литра', 'литров'] : ['килограмм', 'килограмма', 'килограммов'];
+  return String(v).replace('.', ',') + ' ' + (Number.isInteger(v) ? plural(v, words) : words[1]);
+}
+
 export function PlanPage({ raw }: { raw: string }) {
   const decoded = decodeInput(raw);
   if (!decoded) {
@@ -135,6 +170,18 @@ function PlanView({ input, month }: { input: PlanInput; month: number }) {
         <p class="lead" style={{ maxWidth: 'none' }}>{stageLabel(plan.stage)}, {PLACE_NAMES[input.region]}</p>
         <Verdict plan={plan} />
         <BudgetBar plan={plan} grow />
+        {plan.overflow > 0.5 && (
+          <div class="no-print">
+            <p style={{ margin: '8px 0 4px', fontWeight: 650 }}>Что поможет</p>
+            <ul class="small" style={{ margin: 0 }}>
+              {plan.cf && input.variant === 'jars' && plan.savings! > 1 && <li>Прикорм из обычных продуктов: на {rub(plan.savings!)} дешевле в этом месяце.</li>}
+              {plan.stage.kind === 'baby' && !input.diaperPrice && <li>Своя цена пачки подгузников в настройках: план пересчитается по вашей цене.</li>}
+              <li>Отметить, что уже есть дома: строка уйдёт из плана.</li>
+              <li>Показать план куратору: он подскажет, где взять остальное.</li>
+            </ul>
+          </div>
+        )}
+        <SpeakList plan={plan} />
       </div>
       <div class="p-side stack">
         <div class="btns no-print" style={{ marginTop: 0 }}>
