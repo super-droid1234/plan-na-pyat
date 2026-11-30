@@ -27,7 +27,7 @@ export function Curator({ raw }: { raw: string }) {
       <form class="sheet" onSubmit={(e) => { e.preventDefault(); go('/kurator/list', encodeInput(input)); }}>
         <StagePicker stage={input.stage} onChange={(stage) => set({ stage })} idPrefix="cur" />
         <FeedingChoice feeding={input.feeding} onChange={(feeding) => set({ feeding })} pregnant={input.stage.kind === 'pregnant'} name="cur-feed" />
-        <VariantChoice variant={input.variant} onChange={(variant) => set({ variant })} savings="дешевле" />
+        {input.stage.kind === 'baby' && input.stage.age >= 1 && <VariantChoice variant={input.variant} onChange={(variant) => set({ variant })} savings="дешевле" />}
         <RegionSelect region={input.region} onChange={(region) => set({ region })} id="cur-region" />
         <label class="field" for="cur-dpd">
           <span>Подгузников в день (если знаете)</span>

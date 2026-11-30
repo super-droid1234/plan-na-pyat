@@ -78,27 +78,35 @@ export function monthNeeds(input: PlanInput, stage: Stage, first: boolean): Need
   return out;
 }
 
-/** Раскладывает номинал по списку строго по порядку: что не влезло целиком, берётся частью (штуками или по 100 г), дальше ничего. */
+/**
+ * Раскладывает номинал по порядку групп: смесь, подгузники, прикорм, маме.
+ * Группа, которая не влезает целиком, берётся частью: все её строки уменьшаются в одной пропорции
+ * (штуками или по 100 г), чтобы прикорм или набор мамы оставались сбалансированными. Дальше ничего.
+ */
 export function allocate(needs: Need[], nominal: number, excluded: string[]): { lines: PlanLine[]; spent: number } {
+  const lines: PlanLine[] = needs.map((n) => ({ ...n, inQty: 0, inCost: 0, excluded: excluded.includes(n.id) }));
   let left = nominal;
-  let stopped = false;
-  const lines = needs.map((n): PlanLine => {
-    if (excluded.includes(n.id)) return { ...n, inQty: 0, inCost: 0, excluded: true };
-    if (!stopped && n.cost <= left + 1e-9) {
-      left -= n.cost;
-      return { ...n, inQty: n.qty, inCost: n.cost, excluded: false };
+  let i = 0;
+  while (i < lines.length && left > 0) {
+    let j = i;
+    while (j < lines.length && lines[j].group === lines[i].group) j++;
+    const block = lines.slice(i, j).filter((l) => !l.excluded);
+    const total = block.reduce((s, l) => s + l.cost, 0);
+    if (total <= left + 1e-9) {
+      for (const l of block) { l.inQty = l.qty; l.inCost = l.cost; }
+      left -= total;
+    } else {
+      const share = left / total;
+      for (const l of block) {
+        const step = l.unit === 'шт' ? 1 : 0.1;
+        l.inQty = Math.min(l.qty, Math.floor((l.qty * share) / step + 1e-9) * step);
+        l.inCost = l.inQty * l.unitPrice;
+        left -= l.inCost;
+      }
+      break;
     }
-    if (!stopped && left > 0) {
-      stopped = true;
-      const step = n.unit === 'шт' ? 1 : 0.1;
-      const inQty = Math.floor(left / n.unitPrice / step + 1e-9) * step;
-      const inCost = inQty * n.unitPrice;
-      left -= inCost;
-      return { ...n, inQty, inCost, excluded: false };
-    }
-    stopped = true;
-    return { ...n, inQty: 0, inCost: 0, excluded: false };
-  });
+    i = j;
+  }
   return { lines, spent: lines.reduce((s, l) => s + l.inCost, 0) };
 }
 

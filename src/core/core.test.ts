@@ -113,22 +113,22 @@ describe('мама', () => {
 });
 
 describe('раскладка по номиналу', () => {
-  const n = (id: string, cost: number, divisible = false, unit: Need['unit'] = 'шт', unitPriceV = cost): Need =>
-    ({ id, group: 'mom', title: id, qty: cost / unitPriceV, unit, unitPrice: unitPriceV, cost, divisible, sources: [] });
-  it('строго по порядку: что не влезло, берётся частью, дальше ничего', () => {
-    const { lines, spent } = allocate([n('a', 3000), n('b', 3000, true, 'шт', 10), n('c', 100)], 5000, []);
+  const n = (id: string, cost: number, group: Need['group'] = 'mom', unit: Need['unit'] = 'шт', unitPriceV = cost): Need =>
+    ({ id, group, title: id, qty: cost / unitPriceV, unit, unitPrice: unitPriceV, cost, divisible: true, sources: [] });
+  it('по порядку групп: что не влезло, берётся частью, дальше ничего', () => {
+    const { lines, spent } = allocate([n('f', 3000, 'formula'), n('d', 3000, 'diapers', 'шт', 10), n('m', 100, 'mom')], 5000, []);
     expect(lines[0].inCost).toBe(3000);
     expect(lines[1].inQty).toBe(200);
     expect(lines[2].inQty).toBe(0);
     expect(spent).toBe(5000);
   });
-  it('после строки, взятой частью, остаток денег не размазывается по следующим', () => {
-    const { lines } = allocate([n('a', 4950), n('b', 100, false, 'кг', 1000), n('c', 10, false, 'шт', 1)], 5000, []);
-    expect(lines[1].inQty).toBe(0);
-    expect(lines[2].inQty).toBe(0);
+  it('группа, которая не влезает, урезается в одной пропорции', () => {
+    const { lines } = allocate([n('d', 3000, 'diapers'), n('veg', 2000, 'complementary', 'кг', 500), n('meat', 2000, 'complementary', 'кг', 1000)], 5000, []);
+    expect(lines[1].inQty).toBeCloseTo(2);
+    expect(lines[2].inQty).toBeCloseTo(1);
   });
   it('килограммы берутся частью по 100 г', () => {
-    const { lines } = allocate([n('a', 4000), n('kg', 1500, false, 'кг', 500)], 5000, []);
+    const { lines } = allocate([n('a', 4000, 'diapers'), n('kg', 1500, 'mom', 'кг', 500)], 5000, []);
     expect(lines[1].inQty).toBeCloseTo(2);
     expect(lines[1].inCost).toBeCloseTo(1000);
   });

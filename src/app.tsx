@@ -61,6 +61,8 @@ export function App() {
     const t = TITLES[route.path];
     document.title = t ? (route.path === '/' ? t : t + ' | План на пять') : 'Страница не найдена | План на пять';
     if (first.current) { first.current = false; return; }
+    // страница могла сама поставить фокус (например, на строку источника): тогда не трогаем
+    if (main.current?.contains(document.activeElement) && document.activeElement !== main.current) return;
     window.scrollTo(0, 0);
     const h1 = main.current?.querySelector('h1');
     if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }

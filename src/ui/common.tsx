@@ -106,3 +106,8 @@ export function PriceFoot({ region }: { region: string }) {
     </p>
   );
 }
+
+/** Таблица с горизонтальной прокруткой: доступна с клавиатуры */
+export function TableWrap({ label, children }: { label: string; children: ComponentChildren }) {
+  return <div class="table-wrap" tabIndex={0} role="region" aria-label={label}>{children}</div>;
+}

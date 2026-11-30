@@ -7,7 +7,7 @@ import { calendar, entryStages } from '../core/stage';
 import type { Feeding, GoodId, RegionCode, Stage, Variant } from '../core/types';
 import { parseStage, stageCode } from '../core/url';
 import { href } from '../router';
-import { GROUP_LABEL, Src } from '../ui/common';
+import { GROUP_LABEL, Src, TableWrap } from '../ui/common';
 import { RegionSelect } from '../ui/form';
 
 const PARTS: Array<keyof Omit<MonthCost, 'total'>> = ['formula', 'diapers', 'complementary', 'mom'];
@@ -190,7 +190,7 @@ export default function Fund() {
       </div>
 
       <h2>Регионы: где номинала не хватает</h2>
-      <div class="table-wrap">
+      <TableWrap label="Регионы: стоимость корзины и номинал">
         <table>
           <caption>Средний месяц: беременность 5–9 мес., малыш 0–11 мес. «Закрывают» посчитано за полгода программы для каждой точки входа: остаток месяца переходит дальше, недобор нет. Прикорм с 6 месяцев.</caption>
           <thead>
@@ -225,7 +225,7 @@ export default function Fund() {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
       <p class="small muted">Зелёным: номинала хватает, красным: не хватает. Регионы по убыванию нужного номинала. <Src id="rosstat" /></p>
       <div class="btns no-print">
         <button class="btn quiet" type="button" onClick={exportTable}>Скачать таблицу CSV</button>
@@ -263,7 +263,7 @@ export default function Fund() {
             onChange={(e) => { const v = Number((e.target as HTMLInputElement).value); if (v >= 0 && v <= 100) setShare(v); }} />
         </label>
       </div>
-      <div class="table-wrap">
+      <TableWrap label="Варианты номинала">
         <table>
           <caption>{PLACE_NAMES[region]}, {feedWord}, полгода программы. Долю беременных фонд знает лучше: поставьте свою. В новости фонда: 5 млн ₽ и 170 женщин. <Src id="fund-news" /></caption>
           <thead><tr><th scope="col">Вариант</th><th scope="col">Женщин на бюджет</th><th scope="col">Закрывает корзины: беременным</th><th scope="col">мамам малышей</th></tr></thead>
@@ -281,13 +281,13 @@ export default function Fund() {
             })}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
       <p class="muted">Выбор для фонда: больше семей на часть нужд или меньше семей на все нужды. Номинал по нужде не тратит лишнего на беременных и закрывает корзину мамам малышей.</p>
 
       <h2>Как менялась стоимость</h2>
       <p class="muted">Средний месяц с малышом, {PLACE_NAMES[region]}, {feedWord}: в {ymPrep(s0.month)} корзина стоила {rub(s0.cost)}, в {ymPrep(s1.month)} {rub(s1.cost)}. Номинал {rub(nominal)} закрывал {pct(Math.min(1, nominal / s0.cost))} месяца, теперь {pct(Math.min(1, nominal / s1.cost))}.</p>
       <TrendChart points={series} nominal={nominal} />
-      <div class="table-wrap">
+      <TableWrap label="Как менялись цены">
         <table>
           <caption>{PLACE_NAMES[region]}: цена в {ymPrep(SERIES_MONTHS[0])} и в {ymPrep(SERIES_MONTHS[SERIES_MONTHS.length - 1])}. Подгузники за 10 шт., яйца за 10 шт., остальное за кг. <Src id="rosstat" /></caption>
           <thead><tr><th scope="col">Товар</th><th scope="col">Было</th><th scope="col">Стало</th><th scope="col">Изменение</th></tr></thead>
@@ -306,7 +306,7 @@ export default function Fund() {
             })}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
 
       <h2>Как считали</h2>
       <ul>

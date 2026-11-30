@@ -2,6 +2,7 @@ import { useEffect } from 'preact/hooks';
 import { SOURCES } from '../core/sources';
 import { PRICE_PERIOD } from '../core/prices';
 import { ym } from '../core/format';
+import { TableWrap } from '../ui/common';
 
 const ASSUMPTIONS: Array<[string, string]> = [
   ['Месяц', '30,4 дня (365 / 12).'],
@@ -47,18 +48,18 @@ export function Sources({ highlight }: { highlight: string | null }) {
         ))}
       </ol>
       <h2>Допущения</h2>
-      <div class="table-wrap">
+      <TableWrap label="Допущения">
         <table>
           <tbody>
             {ASSUMPTIONS.map(([k, v]) => <tr key={k}><th scope="row" style={{ textAlign: 'left', verticalAlign: 'top', width: '28%' }}>{k}</th><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>{v}</td></tr>)}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
       <h2>Чего нет в данных</h2>
       <ul>{MISSING.map((m) => <li key={m}>{m}</li>)}</ul>
       <h2>Как обновить цены</h2>
       <p>Росстат публикует средние цены раз в месяц. Обновление одной командой с российского IP (сайт ЕМИСС отвечает только в России):</p>
-      <pre style={{ background: 'var(--violet-wash)', padding: '12px', borderRadius: '8px', overflowX: 'auto' }}><code>cd data && python3 fetch_prices.py && python3 build.py</code></pre>
+      <pre tabIndex={0} aria-label="Команда обновления цен" style={{ background: 'var(--violet-wash)', padding: '12px', borderRadius: '8px', overflowX: 'auto', whiteSpace: 'pre-wrap' }}><code>cd data && python3 fetch_prices.py && python3 build.py</code></pre>
       <p class="small muted">Сейчас в данных {ym(PRICE_PERIOD)}: последний месяц в ЕМИСС на 1 декабря 2026 года.</p>
     </div>
   );
