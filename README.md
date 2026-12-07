@@ -4,8 +4,8 @@
 
 Проект к программе фонда «Выручаем» и «Пятёрочки» для беременных и мам малышей до года ([новость фонда от 30.11.2026](https://xn--80adk2ars2a3a.xn--p1ai/news/pomosh-beremennym-5-milionov-pyaterochka)). Сделан для конкурса X5 «Вайбкодинг добрых дел».
 
-**Сайт:** https://super-droid1234.github.io/plan-na-pyat/\
-**Тур за 2 минуты:** https://super-droid1234.github.io/plan-na-pyat/#/tur\
+**Сайт:** https://super-droid1234.github.io/plan-na-pyat/<br>
+**Тур за 2 минуты:** https://super-droid1234.github.io/plan-na-pyat/#/tur<br>
 **Для фонда и жюри:** https://super-droid1234.github.io/plan-na-pyat/#/o-proekte
 
 [![CI](https://github.com/super-droid1234/plan-na-pyat/actions/workflows/ci.yml/badge.svg)](https://github.com/super-droid1234/plan-na-pyat/actions/workflows/ci.yml)
