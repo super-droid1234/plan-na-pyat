@@ -7,6 +7,7 @@
 **Сайт:** https://super-droid1234.github.io/plan-na-pyat/
 **Тур за 2 минуты:** https://super-droid1234.github.io/plan-na-pyat/#/tur
 **Для фонда и жюри:** https://super-droid1234.github.io/plan-na-pyat/#/o-proekte
+**Ролик, 52 с:** [docs/rolik.mp4](docs/rolik.mp4)
 
 [![CI](https://github.com/super-droid1234/plan-na-pyat/actions/workflows/ci.yml/badge.svg)](https://github.com/super-droid1234/plan-na-pyat/actions/workflows/ci.yml)
 
@@ -111,6 +112,12 @@ python3 build.py               # -> src/data/*.json
 1. Разместить папку `dist/` на сайте фонда или оставить на GitHub Pages.
 2. Раз в месяц обновлять цены командой выше.
 3. Следующий шаг: каталог и цены «Пятёрочки» вместо средних цен Росстата и машиночитаемый список магазинов, где не принимают сертификат.
+
+## Как сделан
+
+Собран 1 декабря 2026 за 1 ч 52 мин в Claude Code с виджетом X5 Клуба «Сколько съел твой Клод?». За день ушло 1&nbsp;762&nbsp;559 токенов.
+
+![Виджет X5 Клуба: 1 762 559 токенов за 1 декабря 2026](docs/img/vidzhet.png)
 
 ## Лицензия
 
