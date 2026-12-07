@@ -51,13 +51,13 @@ export function About() {
       <p>Сайт не даёт медицинских советов. Смесь, прикорм, витамины и йод назначает врач. Формулировки «когда к врачу» дословно из документов ВОЗ и Минздрава России.</p>
 
       <h2>Код и лицензии</h2>
-      <p>Код открыт под лицензией MIT: <a href="https://github.com/GITHUB_USER/plan-na-pyat">github.com/GITHUB_USER/plan-na-pyat</a>.</p>
+      <p>Код открыт под лицензией MIT: <a href="https://github.com/super-droid1234/plan-na-pyat">github.com/super-droid1234/plan-na-pyat</a>.</p>
       <ul>
         <li>Preact, MIT. uqr (QR-коды), MIT. Шрифт Geologica, SIL Open Font License 1.1.</li>
         <li>Данные: Росстат (ЕМИСС, открытые данные), ФИЦ питания и биотехнологии (открытая база химического состава), USDA FoodData Central (CC0).</li>
         <li>Тексты рекомендаций ВОЗ и Минздрава цитируются со ссылкой на источник.</li>
       </ul>
-      <p class="small muted">Неофициальный проект для конкурса X5 «Вайбкодинг добрых дел». Сделан в помощь фонду «Выручаем». Автор: AUTHOR_NAME.</p>
+      <p class="small muted">Неофициальный проект для конкурса X5 «Вайбкодинг добрых дел». Сделан в помощь фонду «Выручаем». Автор: super-droid1234.</p>
     </div>
   );
 }

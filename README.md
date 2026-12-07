@@ -4,11 +4,11 @@
 
 Проект к программе фонда «Выручаем» и «Пятёрочки» для беременных и мам малышей до года ([новость фонда от 30.11.2026](https://xn--80adk2ars2a3a.xn--p1ai/news/pomosh-beremennym-5-milionov-pyaterochka)). Сделан для конкурса X5 «Вайбкодинг добрых дел».
 
-**Сайт:** https://GITHUB_USER.github.io/plan-na-pyat/
-**Тур за 2 минуты:** https://GITHUB_USER.github.io/plan-na-pyat/#/tur
-**Для фонда и жюри:** https://GITHUB_USER.github.io/plan-na-pyat/#/o-proekte
+**Сайт:** https://super-droid1234.github.io/plan-na-pyat/
+**Тур за 2 минуты:** https://super-droid1234.github.io/plan-na-pyat/#/tur
+**Для фонда и жюри:** https://super-droid1234.github.io/plan-na-pyat/#/o-proekte
 
-[![CI](https://github.com/GITHUB_USER/plan-na-pyat/actions/workflows/ci.yml/badge.svg)](https://github.com/GITHUB_USER/plan-na-pyat/actions/workflows/ci.yml)
+[![CI](https://github.com/super-droid1234/plan-na-pyat/actions/workflows/ci.yml/badge.svg)](https://github.com/super-droid1234/plan-na-pyat/actions/workflows/ci.yml)
 
 ![Главная: выбор срока и региона, справа живой план на месяц](docs/img/glavnaya.png)
 
@@ -114,6 +114,6 @@ python3 build.py               # -> src/data/*.json
 
 ## Лицензия
 
-MIT, © 2026 AUTHOR_NAME. Сторонние компоненты и данные: [THIRD_PARTY.md](THIRD_PARTY.md).
+MIT, © 2026 super-droid1234. Сторонние компоненты и данные: [THIRD_PARTY.md](THIRD_PARTY.md).
 
 Неофициальный проект, не сайт фонда «Выручаем» и не сайт X5.

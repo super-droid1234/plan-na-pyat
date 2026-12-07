@@ -119,7 +119,7 @@ export function App() {
             <li><a href={href('/istochniki')}>Источники</a></li>
             <li><a href={href('/o-proekte')}>Для фонда и жюри</a></li>
             <li><a href={href('/tur')}>Тур за 2 минуты</a></li>
-            <li><a href="https://github.com/GITHUB_USER/plan-na-pyat">Код, MIT</a></li>
+            <li><a href="https://github.com/super-droid1234/plan-na-pyat">Код, MIT</a></li>
           </ul>
         </div>
       </footer>
